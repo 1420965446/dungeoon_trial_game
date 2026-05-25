@@ -1,0 +1,445 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1_m3n4u"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m3n4u")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941176, 0.121569, 0.180392, 1)
+
+[node name="Glow" type="ColorRect" parent="."]
+layout_mode = 1
+offset_left = 342.0
+offset_top = 56.0
+offset_right = 946.0
+offset_bottom = 309.0
+color = Color(0.92549, 0.470588, 0.227451, 0.16)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+offset_left = 250.0
+offset_top = 54.0
+offset_right = 1030.0
+offset_bottom = 720.0
+
+[node name="ClassCard" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 182.0
+offset_right = 620.0
+offset_bottom = 410.0
+color = Color(0.137255, 0.176471, 0.25098, 0.72)
+
+[node name="CampCard" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 410.0
+offset_right = 628.0
+offset_bottom = 640.0
+color = Color(0.121569, 0.164706, 0.239216, 0.76)
+
+[node name="RecordsCard" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 182.0
+offset_right = 752.0
+offset_bottom = 438.0
+color = Color(0.129412, 0.168627, 0.247059, 0.74)
+
+[node name="ContractCard" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 438.0
+offset_right = 752.0
+offset_bottom = 606.0
+color = Color(0.145098, 0.141176, 0.211765, 0.76)
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 48.0
+offset_right = 538.0
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(0.980392, 0.933333, 0.8, 1)
+theme_override_font_sizes/font_size = 54
+text = "地牢试炼"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 132.0
+offset_right = 550.0
+offset_bottom = 183.0
+theme_override_colors/font_color = Color(0.776471, 0.819608, 0.901961, 1)
+theme_override_font_sizes/font_size = 24
+text = "在不断出击中补完职业、遗物与营地成长的地牢试炼"
+horizontal_alignment = 1
+
+[node name="ClassTitle" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 190.0
+offset_right = 362.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.945098, 0.87451, 0.67451, 1)
+theme_override_font_sizes/font_size = 22
+text = "选择本局职业"
+horizontal_alignment = 1
+
+[node name="WardenButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 240.0
+offset_right = 160.0
+offset_bottom = 292.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 22
+text = "守望者"
+
+[node name="RangerButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 240.0
+offset_right = 308.0
+offset_bottom = 292.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 22
+text = "游侠"
+
+[node name="ArcanistButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 240.0
+offset_right = 456.0
+offset_bottom = 292.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 22
+text = "奥术师"
+
+[node name="TempestButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 240.0
+offset_right = 604.0
+offset_bottom = 292.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 22
+text = "风暴使"
+
+[node name="ClassDescription" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 318.0
+offset_right = 604.0
+offset_bottom = 404.0
+theme_override_colors/font_color = Color(0.858824, 0.909804, 0.976471, 1)
+theme_override_font_sizes/font_size = 18
+text = "高生存前排，擅长贴身震荡清怪。"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CampTitle" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 424.0
+offset_right = 362.0
+offset_bottom = 458.0
+theme_override_colors/font_color = Color(0.945098, 0.87451, 0.67451, 1)
+theme_override_font_sizes/font_size = 22
+text = "营地祝福"
+horizontal_alignment = 1
+
+[node name="MetaEssence" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 460.0
+offset_right = 368.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(0.454902, 0.909804, 0.964706, 1)
+theme_override_font_sizes/font_size = 20
+text = "永久精华：0"
+horizontal_alignment = 1
+
+[node name="RecordsTitle" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 190.0
+offset_right = 738.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.945098, 0.87451, 0.67451, 1)
+theme_override_font_sizes/font_size = 22
+text = "试炼档案"
+horizontal_alignment = 1
+
+[node name="RecordsSummary" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 434.0
+offset_top = 236.0
+offset_right = 742.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0.847059, 0.905882, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "总出击：0 次"
+autowrap_mode = 3
+vertical_alignment = 0
+
+[node name="RecordsToggleButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 396.0
+offset_right = 662.0
+offset_bottom = 428.0
+theme_override_font_sizes/font_size = 15
+text = "查看完整战报"
+
+[node name="ContractTitle" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 434.0
+offset_top = 444.0
+offset_right = 742.0
+offset_bottom = 476.0
+theme_override_colors/font_color = Color(0.945098, 0.87451, 0.67451, 1)
+theme_override_font_sizes/font_size = 21
+text = "契约图鉴"
+horizontal_alignment = 1
+
+[node name="BloodPactButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 486.0
+offset_right = 532.0
+offset_bottom = 524.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 17
+text = "血誓"
+
+[node name="StormPactButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 486.0
+offset_right = 636.0
+offset_bottom = 524.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 17
+text = "风暴"
+
+[node name="RiftPactButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 644.0
+offset_top = 486.0
+offset_right = 740.0
+offset_bottom = 524.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 17
+text = "裂隙"
+
+[node name="ContractDescription" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 434.0
+offset_top = 534.0
+offset_right = 742.0
+offset_bottom = 598.0
+theme_override_colors/font_color = Color(0.854902, 0.909804, 0.976471, 1)
+theme_override_font_sizes/font_size = 15
+text = "高风险路线说明"
+autowrap_mode = 3
+vertical_alignment = 0
+
+[node name="BlessingHealth" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 500.0
+offset_right = 164.0
+offset_bottom = 572.0
+text = "坚韧祝福 Lv.0"
+
+[node name="BlessingSpeed" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 500.0
+offset_right = 316.0
+offset_bottom = 572.0
+text = "迅捷祝福 Lv.0"
+
+[node name="BlessingFocus" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 500.0
+offset_right = 468.0
+offset_bottom = 572.0
+text = "专注祝福 Lv.0"
+
+[node name="BlessingSupply" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 500.0
+offset_right = 620.0
+offset_bottom = 572.0
+text = "行囊祝福 Lv.0"
+
+[node name="BlessingHint" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 584.0
+offset_right = 620.0
+offset_bottom = 636.0
+theme_override_colors/font_color = Color(0.803922, 0.839216, 0.878431, 1)
+theme_override_font_sizes/font_size = 15
+text = "本局收集的精华会在失败后存入营地"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="ResetProgressButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 586.0
+offset_right = 224.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 18
+text = "重置进度"
+
+[node name="StartButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 612.0
+offset_right = 590.0
+offset_bottom = 656.0
+theme_override_font_sizes/font_size = 28
+text = "开始游戏"
+
+[node name="QuitButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 598.0
+offset_top = 612.0
+offset_right = 738.0
+offset_bottom = 656.0
+theme_override_font_sizes/font_size = 28
+text = "退出游戏"
+
+[node name="Help" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 658.0
+offset_right = 742.0
+offset_bottom = 706.0
+theme_override_colors/font_color = Color(0.803922, 0.839216, 0.878431, 1)
+theme_override_font_sizes/font_size = 18
+text = "操作说明：WASD 移动，鼠标左键射击，空格释放职业技能，Esc 暂停"
+horizontal_alignment = 1
+
+[node name="ReportOverlay" type="Panel" parent="Panel"]
+visible = false
+layout_mode = 0
+offset_left = 404.0
+offset_top = 164.0
+offset_right = 762.0
+offset_bottom = 606.0
+
+[node name="ReportBackdrop" type="ColorRect" parent="Panel/ReportOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.0862745, 0.113725, 0.180392, 0.96)
+
+[node name="ReportTitle" type="Label" parent="Panel/ReportOverlay"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 244.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.972549, 0.913725, 0.756863, 1)
+theme_override_font_sizes/font_size = 22
+text = "完整战报"
+
+[node name="ReportCloseButton" type="Button" parent="Panel/ReportOverlay"]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 18.0
+offset_right = 334.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 15
+text = "收起"
+
+[node name="ReportOverviewButton" type="Button" parent="Panel/ReportOverlay"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 58.0
+offset_right = 94.0
+offset_bottom = 88.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 13
+text = "概览"
+
+[node name="ReportRouteButton" type="Button" parent="Panel/ReportOverlay"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 58.0
+offset_right = 174.0
+offset_bottom = 88.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 13
+text = "路线"
+
+[node name="ReportResourcesButton" type="Button" parent="Panel/ReportOverlay"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 58.0
+offset_right = 272.0
+offset_bottom = 88.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 13
+text = "回收"
+
+[node name="ReportNextButton" type="Button" parent="Panel/ReportOverlay"]
+layout_mode = 0
+offset_left = 278.0
+offset_top = 58.0
+offset_right = 338.0
+offset_bottom = 88.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 13
+text = "重点"
+
+[node name="ReportDetail" type="RichTextLabel" parent="Panel/ReportOverlay"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 336.0
+offset_bottom = 422.0
+theme_override_colors/font_color = Color(0.85098, 0.909804, 0.976471, 1)
+theme_override_font_sizes/font_size = 15
+text = "最近一局详情"
+scroll_active = true
+selection_enabled = true
+context_menu_enabled = true
+bbcode_enabled = true
+autowrap_mode = 3
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0509804, 0.0705882, 0.109804, 1)

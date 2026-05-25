@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_e4n5m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g7h8j"]
+radius = 18.0
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_e4n5m")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.815686, 0.270588, 0.286275, 1)
+polygon = PackedVector2Array(0, -22, 18, -10, 22, 10, 0, 22, -22, 10, -18, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_g7h8j")
+
+[node name="HitTimer" type="Timer" parent="."]
+wait_time = 0.7
+one_shot = true

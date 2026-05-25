@@ -1,0 +1,20 @@
+# Godot local/editor cache
+.godot/
+.godot-user/
+
+# Build outputs
+builds/
+*.apk
+*.aab
+*.idsig
+*.pck
+
+# Local portable editor and export templates
+tools/godot-portable/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log

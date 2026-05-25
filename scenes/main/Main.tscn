@@ -1,0 +1,578 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_q0w2e"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="3_u7i8o"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="4_p4u5e"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("3_u7i8o")
+
+[node name="Arena" type="Polygon2D" parent="."]
+color = Color(0.133333, 0.172549, 0.25098, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+
+[node name="Player" parent="." instance=ExtResource("1_q0w2e")]
+position = Vector2(640, 360)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="TopRight" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(970, 240)
+
+[node name="TopLeft" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(280, 240)
+
+[node name="BottomLeft" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(310, 520)
+
+[node name="BottomRight" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(960, 520)
+
+[node name="WaveTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 210.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.960784, 0.941176, 0.862745, 1)
+theme_override_font_sizes/font_size = 28
+text = "生命：5 / 5"
+
+[node name="HintLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 58.0
+offset_right = 360.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.721569, 0.788235, 0.87451, 1)
+theme_override_font_sizes/font_size = 18
+text = "WASD 移动，鼠标左键射击，Esc 暂停"
+
+[node name="ThreatPanel" type="Panel" parent="UI"]
+offset_left = 20.0
+offset_top = 94.0
+offset_right = 380.0
+offset_bottom = 176.0
+
+[node name="ThreatTitle" type="Label" parent="UI/ThreatPanel"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.992157, 0.780392, 0.52549, 1)
+theme_override_font_sizes/font_size = 16
+text = "战场压力"
+
+[node name="ThreatLabel" type="Label" parent="UI/ThreatPanel"]
+offset_left = 12.0
+offset_top = 32.0
+offset_right = 344.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.945098, 0.933333, 0.85098, 1)
+theme_override_font_sizes/font_size = 15
+text = "敌群预览：近战×2 / 远程×1"
+autowrap_mode = 3
+
+[node name="WaveLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 186.0
+offset_right = 220.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0.945098, 0.615686, 0.376471, 1)
+theme_override_font_sizes/font_size = 22
+text = "第 1 波"
+
+[node name="KillLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 222.0
+offset_right = 220.0
+offset_bottom = 254.0
+theme_override_colors/font_color = Color(0.996078, 0.862745, 0.533333, 1)
+theme_override_font_sizes/font_size = 20
+text = "击杀：0"
+
+[node name="TimeLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 250.0
+offset_right = 260.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(0.741176, 0.886275, 0.764706, 1)
+theme_override_font_sizes/font_size = 20
+text = "生存：00:00"
+
+[node name="ClassLabel" type="Label" parent="UI"]
+offset_left = 930.0
+offset_top = 20.0
+offset_right = 1240.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.952941, 0.886275, 0.760784, 1)
+theme_override_font_sizes/font_size = 24
+text = "职业：守望者"
+horizontal_alignment = 2
+
+[node name="RouteLabel" type="Label" parent="UI"]
+offset_left = 760.0
+offset_top = 56.0
+offset_right = 1240.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.992157, 0.780392, 0.52549, 1)
+theme_override_font_sizes/font_size = 16
+text = "后半程路线：未锁定"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="EssenceLabel" type="Label" parent="UI"]
+offset_left = 990.0
+offset_top = 94.0
+offset_right = 1240.0
+offset_bottom = 126.0
+theme_override_colors/font_color = Color(0.454902, 0.909804, 0.964706, 1)
+theme_override_font_sizes/font_size = 22
+text = "精华：0"
+horizontal_alignment = 2
+
+[node name="SkillLabel" type="Label" parent="UI"]
+offset_left = 820.0
+offset_top = 130.0
+offset_right = 1240.0
+offset_bottom = 164.0
+theme_override_colors/font_color = Color(0.764706, 0.913725, 0.972549, 1)
+theme_override_font_sizes/font_size = 18
+text = "技能[空格]：震地冲击 已就绪"
+horizontal_alignment = 2
+
+[node name="CombatStateLabel" type="Label" parent="UI"]
+offset_left = 730.0
+offset_top = 164.0
+offset_right = 1240.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.827451, 0.858824, 0.905882, 1)
+theme_override_font_sizes/font_size = 15
+text = "战斗态：窗口平稳"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="BuildLabel" type="Label" parent="UI"]
+offset_left = 700.0
+offset_top = 224.0
+offset_right = 1240.0
+offset_bottom = 258.0
+theme_override_colors/font_color = Color(0.941176, 0.909804, 0.729412, 1)
+theme_override_font_sizes/font_size = 16
+text = "构筑：暂无被动词条"
+horizontal_alignment = 2
+
+[node name="RelicLabel" type="Label" parent="UI"]
+offset_left = 680.0
+offset_top = 260.0
+offset_right = 1240.0
+offset_bottom = 292.0
+theme_override_colors/font_color = Color(0.980392, 0.87451, 0.713726, 1)
+theme_override_font_sizes/font_size = 16
+text = "遗物：暂无 Boss 遗物"
+horizontal_alignment = 2
+
+[node name="RelicStatusLabel" type="Label" parent="UI"]
+offset_left = 760.0
+offset_top = 292.0
+offset_right = 1240.0
+offset_bottom = 322.0
+theme_override_colors/font_color = Color(0.992157, 0.780392, 0.52549, 1)
+theme_override_font_sizes/font_size = 15
+text = "遗物状态：稳定"
+horizontal_alignment = 2
+
+[node name="RelicSlots" type="Panel" parent="UI"]
+offset_left = 680.0
+offset_top = 326.0
+offset_right = 1240.0
+offset_bottom = 486.0
+
+[node name="PhoenixRelic" type="Label" parent="UI/RelicSlots"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 142.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 15
+text = "不死鸟羽\n未获得"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitanRelic" type="Label" parent="UI/RelicSlots"]
+offset_left = 148.0
+offset_top = 10.0
+offset_right = 278.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 15
+text = "巨像核心\n未获得"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TempoRelic" type="Label" parent="UI/RelicSlots"]
+offset_left = 284.0
+offset_top = 10.0
+offset_right = 414.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 15
+text = "时律反应堆\n未获得"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EchoRelic" type="Label" parent="UI/RelicSlots"]
+offset_left = 12.0
+offset_top = 78.0
+offset_right = 172.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 15
+text = "回响棱镜\n未获得"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MirrorRelic" type="Label" parent="UI/RelicSlots"]
+offset_left = 198.0
+offset_top = 78.0
+offset_right = 358.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 14
+text = "镜纹印记\n未获得"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RiftRelic" type="Label" parent="UI/RelicSlots"]
+offset_left = 384.0
+offset_top = 78.0
+offset_right = 544.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 14
+text = "裂隙之心\n未获得"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 330.0
+offset_top = 18.0
+offset_right = 950.0
+offset_bottom = 96.0
+
+[node name="BossName" type="Label" parent="UI/BossPanel"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.972549, 0.862745, 0.65098, 1)
+theme_override_font_sizes/font_size = 22
+text = "深渊看守者"
+
+[node name="BossPhase" type="Label" parent="UI/BossPanel"]
+offset_left = 468.0
+offset_top = 10.0
+offset_right = 596.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.756863, 0.478431, 1)
+theme_override_font_sizes/font_size = 18
+text = "一阶段"
+horizontal_alignment = 2
+
+[node name="BossHealthBar" type="ProgressBar" parent="UI/BossPanel"]
+offset_left = 20.0
+offset_top = 44.0
+offset_right = 596.0
+offset_bottom = 66.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 330.0
+offset_top = 120.0
+offset_right = 950.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(1, 0.788235, 0.301961, 1)
+theme_override_font_sizes/font_size = 48
+text = "游戏结束"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverStats" type="Label" parent="UI"]
+visible = false
+offset_left = 302.0
+offset_top = 230.0
+offset_right = 978.0
+offset_bottom = 560.0
+theme_override_colors/font_color = Color(0.976471, 0.901961, 0.760784, 1)
+theme_override_font_sizes/font_size = 20
+text = "本局击杀：0"
+autowrap_mode = 3
+
+[node name="RestartButton" type="Button" parent="UI"]
+visible = false
+offset_left = 520.0
+offset_top = 585.0
+offset_right = 760.0
+offset_bottom = 645.0
+theme_override_font_sizes/font_size = 26
+text = "重新开始"
+
+[node name="MenuButton" type="Button" parent="UI"]
+visible = false
+offset_left = 520.0
+offset_top = 655.0
+offset_right = 760.0
+offset_bottom = 715.0
+theme_override_font_sizes/font_size = 24
+text = "返回主菜单"
+
+[node name="PausePanel" type="Panel" parent="UI"]
+visible = false
+process_mode = 3
+offset_left = 395.0
+offset_top = 170.0
+offset_right = 885.0
+offset_bottom = 560.0
+script = ExtResource("4_p4u5e")
+
+[node name="PauseTitle" type="Label" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 32.0
+offset_right = 355.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 38
+text = "游戏暂停"
+horizontal_alignment = 1
+
+[node name="PauseHint" type="Label" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 95.0
+offset_right = 400.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 18
+text = "按 Esc 也可以继续游戏"
+horizontal_alignment = 1
+
+[node name="PauseSettingsLabel" type="Label" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 138.0
+offset_right = 385.0
+offset_bottom = 162.0
+theme_override_font_sizes/font_size = 16
+text = "设置"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 170.0
+offset_right = 385.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 26
+text = "继续游戏"
+
+[node name="PauseHintModeButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 235.0
+offset_right = 385.0
+offset_bottom = 285.0
+theme_override_font_sizes/font_size = 22
+text = "提示：详细"
+
+[node name="PauseTouchSizeButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 295.0
+offset_right = 385.0
+offset_bottom = 345.0
+theme_override_font_sizes/font_size = 22
+text = "触控：标准"
+
+[node name="PauseTouchVisibilityButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 355.0
+offset_right = 385.0
+offset_bottom = 405.0
+theme_override_font_sizes/font_size = 22
+text = "触控UI：显示"
+
+[node name="PauseVolumeButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 415.0
+offset_right = 385.0
+offset_bottom = 465.0
+theme_override_font_sizes/font_size = 22
+text = "音量：100%"
+
+[node name="PauseDangerLabel" type="Label" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 472.0
+offset_right = 385.0
+offset_bottom = 496.0
+theme_override_font_sizes/font_size = 16
+text = "本局操作"
+horizontal_alignment = 1
+
+[node name="PauseRestartButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 505.0
+offset_right = 385.0
+offset_bottom = 555.0
+theme_override_font_sizes/font_size = 26
+text = "重新开始"
+
+[node name="PauseMenuButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 565.0
+offset_right = 385.0
+offset_bottom = 615.0
+theme_override_font_sizes/font_size = 24
+text = "返回主菜单"
+
+[node name="EventPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 360.0
+offset_top = 170.0
+offset_right = 920.0
+offset_bottom = 520.0
+
+[node name="EventTitle" type="Label" parent="UI/EventPanel"]
+offset_left = 120.0
+offset_top = 24.0
+offset_right = 440.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 32
+text = "选择一项战场事件"
+horizontal_alignment = 1
+
+[node name="EventInfo" type="Label" parent="UI/EventPanel"]
+offset_left = 90.0
+offset_top = 76.0
+offset_right = 470.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 18
+text = "事件节点会补充路线取舍：稳血线、补资源，或直接拉高输出"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EventHighlight" type="Label" parent="UI/EventPanel"]
+offset_left = 56.0
+offset_top = 124.0
+offset_right = 504.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0.803922, 0.839216, 0.878431, 1)
+theme_override_font_sizes/font_size = 16
+text = "系统建议：根据当前短板选择最需要的一条路线"
+horizontal_alignment = 1
+
+[node name="EventOptionA" type="Button" parent="UI/EventPanel"]
+offset_left = 80.0
+offset_top = 164.0
+offset_right = 480.0
+offset_bottom = 214.0
+text = "战地医站：最大生命 +1，回复 2 点生命，并获得短暂护佑"
+
+[node name="EventOptionB" type="Button" parent="UI/EventPanel"]
+offset_left = 80.0
+offset_top = 234.0
+offset_right = 480.0
+offset_bottom = 284.0
+text = "补给黑箱：获得 8 点战场精华，并追加 1 次免费重抽"
+
+[node name="EventOptionC" type="Button" parent="UI/EventPanel"]
+offset_left = 80.0
+offset_top = 304.0
+offset_right = 480.0
+offset_bottom = 354.0
+text = "过载锻台：子弹伤害 +1，技能威力 +1，技能冷却 -0.6 秒"
+
+[node name="UpgradePanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 360.0
+offset_top = 170.0
+offset_right = 920.0
+offset_bottom = 560.0
+
+[node name="UpgradeTitle" type="Label" parent="UI/UpgradePanel"]
+offset_left = 120.0
+offset_top = 24.0
+offset_right = 440.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 32
+text = "选择一个强化"
+horizontal_alignment = 1
+
+[node name="UpgradeInfo" type="Label" parent="UI/UpgradePanel"]
+offset_left = 90.0
+offset_top = 76.0
+offset_right = 470.0
+offset_bottom = 146.0
+theme_override_font_sizes/font_size = 18
+text = "每过一波就能变强一点，也可以消耗精华重抽"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UpgradeHighlight" type="Label" parent="UI/UpgradePanel"]
+offset_left = 56.0
+offset_top = 150.0
+offset_right = 504.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(0.803922, 0.839216, 0.878431, 1)
+theme_override_font_sizes/font_size = 16
+text = "普通强化偏向稳定成长，适合补足当前短板"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UpgradeHealth" type="Button" parent="UI/UpgradePanel"]
+offset_left = 80.0
+offset_top = 214.0
+offset_right = 480.0
+offset_bottom = 264.0
+text = "紧急包扎：最大生命 +1，并回复 1 点生命"
+
+[node name="UpgradeSpeed" type="Button" parent="UI/UpgradePanel"]
+offset_left = 80.0
+offset_top = 284.0
+offset_right = 480.0
+offset_bottom = 334.0
+text = "轻装上阵：移动速度 +30"
+
+[node name="UpgradeFireRate" type="Button" parent="UI/UpgradePanel"]
+offset_left = 80.0
+offset_top = 354.0
+offset_right = 480.0
+offset_bottom = 404.0
+text = "快速射击：射击速度提升"
+
+[node name="RerollButton" type="Button" parent="UI/UpgradePanel"]
+offset_left = 80.0
+offset_top = 426.0
+offset_right = 280.0
+offset_bottom = 476.0
+text = "重抽强化"
+
+[node name="RerollInfo" type="Label" parent="UI/UpgradePanel"]
+offset_left = 304.0
+offset_top = 424.0
+offset_right = 486.0
+offset_bottom = 492.0
+theme_override_colors/font_color = Color(0.721569, 0.788235, 0.87451, 1)
+theme_override_font_sizes/font_size = 16
+text = "重抽消耗：3 精华"
